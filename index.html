@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b46">
+  <meta name="description" content="Simulador preliminar de consumo y propuesta solar de Tavirae Energía Solar.">
+  <title>Tavirae | Simulador solar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Tavirae inicio">
+      <img src="logo-tavirae.png" alt="Tavirae Energía Solar">
+    </a>
+    <nav><a href="#simulador">Simulador</a><a href="#propuesta">Propuesta</a><button class="button button-dark" id="downloadTop">Generar propuesta PDF <span>↗</span></button></nav>
+  </header>
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> SIMULADOR FOTOVOLTAICO · CULIACÁN, SINALOA</span>
+        <h1>Una propuesta solar<br><em>con números claros.</em></h1>
+        <p>Dimensiona un sistema preliminar para un aula, revisa equipos comerciales y prepara una propuesta que explica sus supuestos.</p>
+        <a class="button button-green" href="#simulador">Configurar proyecto <span>↓</span></a>
+      </div>
+      <div class="hero-card">
+        <div class="sun-art"><div class="sun"></div><div class="panel-art"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><div class="art-horizon"></div></div>
+        <div class="hero-card-foot"><span>ENERGÍA ESTIMADA DEL SISTEMA</span><strong id="heroGeneration">20.16 <small>kWh/día</small></strong></div>
+      </div>
+      <div class="hero-stamp">A<br><span>01</span></div>
+    </section>
+    <section class="quick-stats" aria-label="Resumen del escenario">
+      <div><span>Consumo diario de clase</span><strong id="statDaily">18.62 <small>kWh</small></strong></div>
+      <div><span>Potencia simultánea</span><strong id="statPower">2.97 <small>kW</small></strong></div>
+      <div><span>Arreglo fotovoltaico</span><strong id="statArray">5.04 <small>kWp</small></strong></div>
+      <div><span>Autonomía calculada</span><strong id="statBackup">4.7 <small>h</small></strong></div>
+    </section>
+    <section class="workspace" id="simulador">
+      <div class="section-heading"><div><span class="eyebrow">CONFIGURACIÓN DEL CASO</span><h2>Diseña el sistema</h2></div><p>Los datos del aula son editables. Actualiza cargas, catálogo y tarifa para comparar escenarios.</p></div>
+      <div class="layout">
+        <div class="main-column">
+          <article class="card loads-card">
+            <div class="card-head"><div><span class="step">01</span><h3>Consumo del aula</h3></div><button class="text-button" id="resetLoads">Restablecer ejemplo</button></div>
+            <p class="hint">Potencias de ejemplo estimadas. Verifica la placa de cada equipo para un cálculo real.</p>
+            <div class="table-scroll"><table><thead><tr><th>Equipo</th><th>Cantidad</th><th>W por equipo</th><th>h/día</th><th>kWh/día</th></tr></thead><tbody id="loadsBody"></tbody></table></div>
+            <div class="load-summary"><span><b id="loadTotal">18.62 kWh</b> en un día de clases</span><span><b id="weekTotal">93.09 kWh</b> por semana</span><label>Días/semana <input id="daysWeek" type="number" min="1" max="7" step="1" value="5"></label></div>
+          </article>
+          <article class="card equipment-card">
+            <div class="card-head"><div><span class="step">02</span><h3>Componentes comerciales</h3></div><span class="pill">CATÁLOGO LOCAL · PRECIOS REFERENCIALES</span></div>
+            <div class="component-grid">
+              <div class="component-select"><label for="panelSelect">Módulo fotovoltaico</label><select id="panelSelect"></select><div class="spec-box" id="panelSpecs"></div><div class="quantity-control"><span>Paneles instalados</span><div><button data-step="-1" data-target="panelCount" aria-label="Quitar panel">−</button><input id="panelCount" aria-label="Cantidad de paneles" type="number" min="1" max="60" value="8"><button data-step="1" data-target="panelCount" aria-label="Agregar panel">+</button></div></div></div>
+              <div class="component-select"><label for="inverterSelect">Inversor</label><select id="inverterSelect"></select><div class="spec-box" id="inverterSpecs"></div></div>
+              <div class="component-select"><label for="batterySelect">Batería</label><select id="batterySelect"></select><div class="spec-box" id="batterySpecs"></div><div class="quantity-control"><span>Unidades</span><div><button data-step="-1" data-target="batteryCount" aria-label="Quitar batería">−</button><input id="batteryCount" aria-label="Cantidad de baterías" type="number" min="1" max="20" value="2"><button data-step="1" data-target="batteryCount" aria-label="Agregar batería">+</button></div></div></div>
+            </div>
+            <div class="engineering-inputs">
+              <label>Horas solares pico <input id="solarHours" type="number" min="0.1" max="24" step="0.1" value="5"></label>
+              <label>Autonomía objetivo (h) <input id="backupHours" type="number" min="0" max="168" step="0.5" value="4"></label>
+              <label>Conexión del arreglo
+                <select id="pvLayout">
+                  <option value="split">Cadenas en MPPT independientes</option>
+                  <option value="series">Una cadena en serie</option>
+                  <option value="parallel">Dos cadenas en paralelo en un MPPT</option>
+                </select>
+              </label>
+            </div>
+            <div class="engineering-results" id="engineeringResults"></div>
+            <div class="compatibility" id="compatibility"></div>
+          </article>
+          <article class="card economics-card">
+            <div class="card-head"><div><span class="step">03</span><h3>Evaluación económica</h3></div><span class="pill pill-gold">TARIFA EDITABLE</span></div>
+            <div class="economics-grid"><label>Tarifa energía (MXN/kWh)<div class="money-input"><span>$</span><input id="tariff" type="number" min="0" step="0.0001" value="3.2539"></div><small>PDBT · División Noroeste · nov. 2026 · antes de IVA</small></label><label>Costo adicional estimado (MXN)<div class="money-input"><span>$</span><input id="softCosts" type="number" min="0" step="500" value="18000"></div><small>Montaje, protecciones, cableado e instalación, supuesto editable</small></label><label class="toggle-wrap"><span>Incluir baterías en inversión</span><input id="includeBattery" type="checkbox" checked><small>Sin batería el sistema no brinda respaldo ante corte de red.</small></label></div>
+          </article>
+        </div>
+        <aside class="results-card">
+          <span class="eyebrow">VISTA PRELIMINAR</span><h3>Resumen del sistema</h3>
+          <div class="result-total"><span>Inversión estimada</span><strong id="investment">$0</strong><small id="investmentBreakdown">Incluye equipos y costos adicionales estimados</small></div>
+          <div class="result-line"><span>Generación estimada</span><b id="generationValue">20.16 kWh/día clase</b></div>
+          <div class="result-line"><span>Energía de red evitada</span><b id="energySavings">—</b></div>
+          <div class="result-line"><span>Ahorro anual estimado</span><b id="savingsValue">$0</b></div>
+          <div class="result-line"><span>Recuperación simple</span><b id="paybackValue">—</b></div>
+          <div class="result-line"><span>Autonomía de respaldo</span><b id="autonomyValue">4.7 h</b></div>
+          <div class="progress-box"><div class="progress-head"><span>Balance estimado de energía en días de clase</span><b id="coverageLabel">109%</b></div><div class="progress"><i id="coverageBar"></i></div><small>El ahorro anual se limita al consumo estimado. Excedentes, compensación y cargos de CFE no se modelan.</small></div>
+          <button class="button button-green full" id="downloadReport">Generar propuesta PDF <span>↗</span></button>
+          <p class="tiny-note">Cotización preliminar. Sujeta a visita, recibo CFE, fichas vigentes y diseño eléctrico.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="proposal" id="propuesta">
+      <div class="section-heading"><div><span class="eyebrow">PROPUESTA TÉCNICO-COMERCIAL</span><h2>Así se vería para el cliente</h2></div><p>El reporte se actualiza con la configuración elegida y se imprime o guarda como PDF desde el navegador.</p></div>
+      <div class="report-actions">
+        <button class="button button-green" type="button" id="downloadPreview">Generar propuesta PDF <span aria-hidden="true">↗</span></button>
+      </div>
+      <div class="proposal-preview" id="proposalPreview"></div>
+    </section>
+    <section class="method"><div><span class="eyebrow">MODELO TRANSPARENTE</span><h2>Supuestos visibles.<br><em>Resultados revisables.</em></h2></div><div class="method-copy"><p>La producción usa horas solares pico y un factor global de rendimiento. Los precios provienen de publicaciones de distribuidores y pueden variar por existencias, envío y cotización.</p><p>Este simulador ofrece un dimensionamiento preliminar. No sustituye un levantamiento, revisión de recibo, estudio de sombras, ingeniería de detalle ni autorización de interconexión.</p></div></section>
+    <section class="catalog" id="fuentes"><div class="section-heading"><div><span class="eyebrow">FUENTES COMERCIALES</span><h2>Consulta de precios</h2></div><p>Referencias consultadas para ilustrar el catálogo. Confirma vigencia y disponibilidad antes de comprar.</p></div><div id="sourcesList" class="sources-list"></div></section>
+  </main>
+  <footer><span class="footer-brand">TAVIRAE <small>ENERGÍA SOLAR</small></span><span>Simulador académico · Culiacán, Sinaloa · 2026</span><span>Propuesta preliminar, no autorizada para construcción.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
